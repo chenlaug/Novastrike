@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bh7e1wod5c6h2"]
+
+[ext_resource type="Script" uid="uid://b2rqh3piui2s7" path="res://Objets/Bullet/Bullet.gd" id="1_dt1fo"]
+[ext_resource type="PackedScene" uid="uid://dll7on4p8nekc" path="res://Components/HitboxComponent/HitboxComponent.tscn" id="1_ufu5n"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+
+[node name="Bullet" type="Node2D" unique_id=1630235821]
+script = ExtResource("1_dt1fo")
+
+[node name="HitboxComponent" parent="." unique_id=899498596 instance=ExtResource("1_ufu5n")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxComponent" unique_id=1848852251]
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1634022836]
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=903149864]
+
+[connection signal="hit" from="HitboxComponent" to="." method="_on_hitbox_component_hit"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

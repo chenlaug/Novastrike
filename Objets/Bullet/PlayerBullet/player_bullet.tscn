@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://b3vhrrj84675k"]
+
+[ext_resource type="PackedScene" uid="uid://bh7e1wod5c6h2" path="res://Objets/Bullet/bullet.tscn" id="1_gw1ql"]
+[ext_resource type="Script" uid="uid://dbgld7mm8weho" path="res://Objets/Bullet/PlayerBullet/player_bullet.gd" id="2_60gr7"]
+[ext_resource type="Resource" uid="uid://pv0x3ydi0rgt" path="res://Resources/PlayerBullet.tres" id="2_u7ota"]
+
+[node name="PlayerBullet" unique_id=1630235821 instance=ExtResource("1_gw1ql")]
+script = ExtResource("2_60gr7")
+data = ExtResource("2_u7ota")

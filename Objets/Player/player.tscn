@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://bi1kndeh05en0"]
+
+[ext_resource type="Script" uid="uid://cs1trcm5qmhaw" path="res://Objets/Player/player.gd" id="1_dailh"]
+[ext_resource type="PackedScene" uid="uid://cqew1sxwd6rog" path="res://Components/HealthComponent/health_component.tscn" id="2_3a6bw"]
+[ext_resource type="PackedScene" uid="uid://b3vhrrj84675k" path="res://Objets/Bullet/PlayerBullet/player_bullet.tscn" id="2_ups43"]
+[ext_resource type="PackedScene" uid="uid://c516wehg87rdm" path="res://Components/HurtboxComponent/HurtboxComponent.tscn" id="3_ups43"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dailh"]
+size = Vector2(40, 40)
+
+[node name="Player" type="CharacterBody2D" unique_id=505364563]
+script = ExtResource("1_dailh")
+bullet_scene = ExtResource("2_ups43")
+
+[node name="HealthComponent" parent="." unique_id=511900111 instance=ExtResource("2_3a6bw")]
+
+[node name="hurtbox_component" parent="." unique_id=1376555714 node_paths=PackedStringArray("health") instance=ExtResource("3_ups43")]
+health = NodePath("../HealthComponent")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hurtbox_component" unique_id=705887002]
+shape = SubResource("RectangleShape2D_dailh")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2059195933]
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+
+[node name="ListTimer" type="Node" parent="." unique_id=421606224]
+
+[node name="fire_cooldown" type="Timer" parent="ListTimer" unique_id=660785704]
+wait_time = 0.3
+
+[node name="invincibility_duration" type="Timer" parent="ListTimer" unique_id=629122079]
+
+[connection signal="area_entered" from="hurtbox_component" to="hurtbox_component" method="_on_area_entered"]
+[connection signal="hurt" from="hurtbox_component" to="." method="_on_hurt"]
+[connection signal="timeout" from="ListTimer/fire_cooldown" to="." method="_on_fire_cooldown_timeout"]
+[connection signal="timeout" from="ListTimer/invincibility_duration" to="." method="_on_invincibility_duration_timeout"]
