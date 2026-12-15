@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://38klsr1hi8bk"]
+
+[ext_resource type="PackedScene" uid="uid://cqew1sxwd6rog" path="res://Components/HealthComponent/health_component.tscn" id="1_d5cj3"]
+[ext_resource type="Script" uid="uid://bi158jh2xu4nb" path="res://Objets/Ennemis/enemy.gd" id="1_ruccu"]
+[ext_resource type="PackedScene" uid="uid://c516wehg87rdm" path="res://Components/HurtboxComponent/HurtboxComponent.tscn" id="2_ruccu"]
+[ext_resource type="PackedScene" uid="uid://dll7on4p8nekc" path="res://Components/HitboxComponent/HitboxComponent.tscn" id="3_xuhxr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ruccu"]
+size = Vector2(40, 40)
+
+[node name="Enemy" type="CharacterBody2D" unique_id=1693864928]
+script = ExtResource("1_ruccu")
+
+[node name="HealthComponent" parent="." unique_id=511900111 instance=ExtResource("1_d5cj3")]
+
+[node name="HutboxComponent" parent="." unique_id=1376555714 node_paths=PackedStringArray("health") instance=ExtResource("2_ruccu")]
+health = NodePath("../HealthComponent")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HutboxComponent" unique_id=1751865148]
+shape = SubResource("RectangleShape2D_ruccu")
+
+[node name="HitboxComponent" parent="." unique_id=899498596 instance=ExtResource("3_xuhxr")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxComponent" unique_id=426309733]
+shape = SubResource("RectangleShape2D_ruccu")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=522777926]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1679811893]
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+color = Color(1, 0, 0, 1)
+
+[connection signal="died" from="HealthComponent" to="." method="die"]
+[connection signal="area_entered" from="HutboxComponent" to="HutboxComponent" method="_on_area_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_screen_exited"]

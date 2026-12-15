@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://b2ac2lhmbrd6s"]
+
+[ext_resource type="PackedScene" uid="uid://38klsr1hi8bk" path="res://Objets/Ennemis/enemy.tscn" id="1_hpa0k"]
+[ext_resource type="Script" uid="uid://vhie4twi0ldr" path="res://Objets/Ennemis/BasicEnemy/basic_enemy.gd" id="2_kil4o"]
+
+[node name="BasicEnemy" unique_id=1693864928 instance=ExtResource("1_hpa0k")]
+script = ExtResource("2_kil4o")
