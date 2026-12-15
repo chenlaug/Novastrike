@@ -217,10 +217,6 @@ pause={
 "events": []
 }
 
-[layer_names]
-
-2d_physics/layer_1="test"
-
 [physics]
 
 3d/physics_engine="Jolt Physics"

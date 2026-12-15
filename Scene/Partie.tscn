@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://dhsqsb5ju1nkb"]
 
 [ext_resource type="PackedScene" uid="uid://bi1kndeh05en0" path="res://Objets/Player/player.tscn" id="1_ha11x"]
-[ext_resource type="PackedScene" uid="uid://b2ac2lhmbrd6s" path="res://Objets/Ennemis/BasicEnemy/basic_enemy.tscn" id="2_245nb"]
+[ext_resource type="PackedScene" uid="uid://chyljuei0qwl6" path="res://Objets/Ennemis/ShooterEnemy/shooter_enemy.tscn" id="2_245nb"]
 
 [node name="Partie" type="Node2D" unique_id=1236906437]
 
 [node name="Player" parent="." unique_id=505364563 instance=ExtResource("1_ha11x")]
 position = Vector2(532, 572)
 
-[node name="BasicEnemy" parent="." unique_id=1693864928 instance=ExtResource("2_245nb")]
-position = Vector2(535, 39)
+[node name="ShooterEnemy" parent="." unique_id=1693864928 instance=ExtResource("2_245nb")]
+position = Vector2(529, -5)

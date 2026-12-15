@@ -41,9 +41,9 @@ func _clamp_to_screen() -> void:
 	global_position = global_position.clamp(min_pos, max_pos)
 	
 func shoot():
-	var bullet:Bullet = bullet_scene.instantiate()
-	bullet.position = global_position
-	get_parent().add_child(bullet)
+	var b:Bullet = bullet_scene.instantiate()
+	get_parent().add_child(b)
+	b.start_position = global_position
 	can_shoot= false
 	fire_cooldown.start()
 

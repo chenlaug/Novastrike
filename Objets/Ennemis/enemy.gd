@@ -4,12 +4,12 @@ class_name Enemy
 @export var speed: float = 200
 @export var score_value: int = 10
 @export var drop_chance: int = 50
-@export var power_up_scenes: Array[PackedScene]
+@export var power_up_scenes: PackedScene
 @export var explosion_scene: PackedScene
 
 signal killed(score:int)
 signal escaped()
-
+	
 func _physics_process(_delta: float) -> void:
 	_move()
 	move_and_slide()
