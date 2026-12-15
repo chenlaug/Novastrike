@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://2j6pp4p3vunx"]
+
+[ext_resource type="PackedScene" uid="uid://38klsr1hi8bk" path="res://Objets/Ennemis/enemy.tscn" id="1_gor6m"]
+[ext_resource type="Script" uid="uid://drifudwe0qt60" path="res://Objets/Ennemis/ZigzagEnemy/zigzag_enemy.gd" id="2_8fuem"]
+
+[node name="ZigzagEnemy" unique_id=1693864928 instance=ExtResource("1_gor6m")]
+script = ExtResource("2_8fuem")

@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://chyljuei0qwl6"]
+
+[ext_resource type="PackedScene" uid="uid://38klsr1hi8bk" path="res://Objets/Ennemis/enemy.tscn" id="1_op6uq"]
+[ext_resource type="Script" uid="uid://ltsjstgnxc7i" path="res://Objets/Ennemis/ShooterEnemy/shooter_enemy.gd" id="2_fanrv"]
+[ext_resource type="PackedScene" uid="uid://c4okcyanp5kef" path="res://Objets/Bullet/BulletEnnemies/bullet_ennemies.tscn" id="3_oeyau"]
+
+[node name="ShooterEnemy" unique_id=1693864928 instance=ExtResource("1_op6uq")]
+script = ExtResource("2_fanrv")
+bullet_scene = ExtResource("3_oeyau")
+stop_y = 280
+
+[node name="HealthComponent" parent="." index="0" unique_id=511900111]
+Max_Health = 6
+
+[node name="Marker2D" type="Marker2D" parent="." index="5" unique_id=385920415]
+position = Vector2(0, 30)
+
+[node name="fire_cooldown" type="Timer" parent="." index="6" unique_id=1912901556]
+
+[connection signal="timeout" from="fire_cooldown" to="." method="_on_fire_cooldown_timeout"]
