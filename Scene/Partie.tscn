@@ -1,12 +1,8 @@
 [gd_scene format=3 uid="uid://dhsqsb5ju1nkb"]
 
 [ext_resource type="PackedScene" uid="uid://bi1kndeh05en0" path="res://Objets/Player/player.tscn" id="1_ha11x"]
-[ext_resource type="PackedScene" uid="uid://up7yuya7ugbn" path="res://Objets/PowerUp/PowerUp.tscn" id="2_245nb"]
 
 [node name="Partie" type="Node2D" unique_id=1236906437]
 
 [node name="Player" parent="." unique_id=505364563 instance=ExtResource("1_ha11x")]
 position = Vector2(532, 572)
-
-[node name="PowerUp" parent="." unique_id=487149453 instance=ExtResource("2_245nb")]
-position = Vector2(527, 12)
