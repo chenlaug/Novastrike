@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://c4okcyanp5kef"]
+
+[ext_resource type="PackedScene" uid="uid://bh7e1wod5c6h2" path="res://Objets/Bullet/bullet.tscn" id="1_2k5k2"]
+[ext_resource type="Script" uid="uid://gmxfmfo3po5q" path="res://Objets/Bullet/BulletEnnemies/bullet_ennemies.gd" id="2_joq2i"]
+[ext_resource type="Resource" uid="uid://dotm5u3j7gh0j" path="res://Resources/EnnemiesBullet.tres" id="3_5qstg"]
+
+[node name="BulletEnnemies" unique_id=1630235821 instance=ExtResource("1_2k5k2")]
+script = ExtResource("2_joq2i")
+data = ExtResource("3_5qstg")

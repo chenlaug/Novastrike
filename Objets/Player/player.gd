@@ -9,10 +9,10 @@ enum Weapon_Mode {
 @export var speed: float = 400
 @export var bullet_scene: PackedScene 
 
-@onready var collision_shape_2d: CollisionShape2D = $HutboxComponent/CollisionShape2D
+@onready var collision_shape_2d: CollisionShape2D = $hurtbox_component/CollisionShape2D
 @onready var fire_cooldown: Timer = $ListTimer/fire_cooldown
 @onready var invincibility_duration: Timer = $ListTimer/invincibility_duration
-@onready var hurtbox_component: HurtboxComponent = $HutboxComponent
+@onready var hurtbox_component: HurtboxComponent = $hurtbox_component
 @onready var health_component: HealthComponent = $HealthComponent
 
 var can_shoot: bool = true
@@ -41,17 +41,18 @@ func _clamp_to_screen() -> void:
 	global_position = global_position.clamp(min_pos, max_pos)
 	
 func shoot():
-	var bullet:Bullet = bullet_scene.instantiate()
-	bullet.position = global_position
-	get_parent().add_child(bullet)
+	var b:Bullet = bullet_scene.instantiate()
+	get_parent().add_child(b)
+	b.start_position = global_position
 	can_shoot= false
 	fire_cooldown.start()
 
 func _on_hurt():
+	print("test")
 	start_invincibility()
 
 func start_invincibility():
-	hurtbox_component.set_isActive(false)
+	hurtbox_component.set_is_active(false)
 	is_invincible = true
 	invincibility_duration.start()
 
@@ -64,4 +65,4 @@ func _on_fire_cooldown_timeout() -> void:
 
 func _on_invincibility_duration_timeout() -> void:
 	is_invincible = false
-	hurtbox_component.set_isActive(true)
+	hurtbox_component.set_is_active(true)
