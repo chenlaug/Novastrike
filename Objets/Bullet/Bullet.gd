@@ -2,7 +2,6 @@ extends Node2D
 class_name Bullet
 
 @export var data: BulletData
-var start_position: Vector2
 
 func _physics_process(delta: float) -> void:
 	_move(delta)

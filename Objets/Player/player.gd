@@ -9,7 +9,7 @@ enum Weapon_Mode {
 @export var speed: float = 400
 @export var bullet_scene: PackedScene 
 
-@onready var collision_shape_2d: CollisionShape2D = $hurtbox_component/CollisionShape2D
+@onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
 @onready var fire_cooldown: Timer = $ListTimer/fire_cooldown
 @onready var invincibility_duration: Timer = $ListTimer/invincibility_duration
 @onready var hurtbox_component: HurtboxComponent = $hurtbox_component
@@ -43,12 +43,14 @@ func _clamp_to_screen() -> void:
 func shoot():
 	var b:Bullet = bullet_scene.instantiate()
 	get_parent().add_child(b)
-	b.start_position = global_position
-	can_shoot= false
-	fire_cooldown.start()
+	if not weapon_mode == Weapon_Mode.TRIPLE:
+		b.global_position = global_position
+		can_shoot= false
+		fire_cooldown.start()
+	else:
+		pass
 
 func _on_hurt():
-	print("test")
 	start_invincibility()
 
 func start_invincibility():
@@ -56,9 +58,13 @@ func start_invincibility():
 	is_invincible = true
 	invincibility_duration.start()
 
-func apply_power_up():
-	has_shield = true
-	health_component.set_shield(true)
+func apply_power_up(type: PowerUp.TYPE):
+	match type:
+		PowerUp.TYPE.TRIPLER_SHOOT: weapon_mode = Weapon_Mode.TRIPLE
+		PowerUp.TYPE.SHIELD:
+			has_shield = true 
+			health_component.set_shield(true)
+		PowerUp.TYPE.HEALTH:health_component.heal(1)
 
 func _on_fire_cooldown_timeout() -> void:
 	can_shoot = true

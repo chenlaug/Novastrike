@@ -5,12 +5,18 @@
 [ext_resource type="PackedScene" uid="uid://b3vhrrj84675k" path="res://Objets/Bullet/PlayerBullet/player_bullet.tscn" id="2_ups43"]
 [ext_resource type="PackedScene" uid="uid://c516wehg87rdm" path="res://Components/HurtboxComponent/HurtboxComponent.tscn" id="3_ups43"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3a6bw"]
+size = Vector2(40, 40)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dailh"]
 size = Vector2(40, 40)
 
 [node name="Player" type="CharacterBody2D" unique_id=505364563]
 script = ExtResource("1_dailh")
 bullet_scene = ExtResource("2_ups43")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1456379912]
+shape = SubResource("RectangleShape2D_3a6bw")
 
 [node name="HealthComponent" parent="." unique_id=511900111 instance=ExtResource("2_3a6bw")]
 
