@@ -1,7 +1,7 @@
 extends Enemy
 class_name ShooterEnemy
 
-@onready var marker_2d: Marker2D = $Marker2D
+@onready var muzzle: Marker2D = $Muzzle
 @onready var fire_cooldown: Timer = $fire_cooldown
 
 @export var bullet_scene: PackedScene
@@ -22,7 +22,7 @@ func shoot():
 	if can_shoot:
 		var b: Bullet = bullet_scene.instantiate()
 		get_parent().add_child(b)
-		b.global_position = marker_2d.global_position
+		b.global_position = muzzle.global_position
 		can_shoot = false
 		fire_cooldown.start()
 
