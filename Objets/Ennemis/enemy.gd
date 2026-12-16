@@ -26,8 +26,10 @@ func die():
 func _try_drop_power_up():
 	var drop:int = randi_range(1, 100)
 	if drop <= drop_chance:
-		print("Power up")
-
+		var powerUp: PowerUp = power_up_scenes.instantiate()
+		get_parent().add_child(powerUp)
+		powerUp.global_position = global_position
+		
 func _on_screen_exited():
 	escaped.emit()
 	queue_free()

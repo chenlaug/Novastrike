@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://cqew1sxwd6rog" path="res://Components/HealthComponent/health_component.tscn" id="1_d5cj3"]
 [ext_resource type="Script" uid="uid://bi158jh2xu4nb" path="res://Objets/Ennemis/enemy.gd" id="1_ruccu"]
 [ext_resource type="PackedScene" uid="uid://c516wehg87rdm" path="res://Components/HurtboxComponent/HurtboxComponent.tscn" id="2_ruccu"]
+[ext_resource type="PackedScene" uid="uid://up7yuya7ugbn" path="res://Objets/PowerUp/PowerUp.tscn" id="2_xuhxr"]
 [ext_resource type="PackedScene" uid="uid://dll7on4p8nekc" path="res://Components/HitboxComponent/HitboxComponent.tscn" id="3_xuhxr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ruccu"]
@@ -10,6 +11,7 @@ size = Vector2(40, 40)
 
 [node name="Enemy" type="CharacterBody2D" unique_id=1693864928]
 script = ExtResource("1_ruccu")
+power_up_scenes = ExtResource("2_xuhxr")
 
 [node name="HealthComponent" parent="." unique_id=511900111 instance=ExtResource("1_d5cj3")]
 
