@@ -1,8 +1,11 @@
 [gd_scene format=3 uid="uid://dhsqsb5ju1nkb"]
 
 [ext_resource type="PackedScene" uid="uid://bi1kndeh05en0" path="res://Objets/Player/player.tscn" id="1_ha11x"]
+[ext_resource type="PackedScene" uid="uid://bwt2hant2rgap" path="res://Objets/WaveSpawner/WaveSpawner.tscn" id="2_245nb"]
 
 [node name="Partie" type="Node2D" unique_id=1236906437]
 
 [node name="Player" parent="." unique_id=505364563 instance=ExtResource("1_ha11x")]
 position = Vector2(532, 572)
+
+[node name="WaveSpawner" parent="." unique_id=1000733016 instance=ExtResource("2_245nb")]
