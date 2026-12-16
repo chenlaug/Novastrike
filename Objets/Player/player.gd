@@ -15,8 +15,11 @@ enum Weapon_Mode {
 @onready var hurtbox_component: HurtboxComponent = $hurtbox_component
 @onready var health_component: HealthComponent = $HealthComponent
 
+@onready var muzzle_normal: Marker2D = $MuzzleNormal
+@onready var triple_muzzles: Node2D = $TripleMuzzles
+
 var can_shoot: bool = true
-var weapon_mode: Weapon_Mode = Weapon_Mode.NORMAL
+@export var weapon_mode: Weapon_Mode = Weapon_Mode.NORMAL
 var has_shield: bool = false
 var is_invincible: bool = false
 
@@ -39,17 +42,22 @@ func _clamp_to_screen() -> void:
 	var min_pos: Vector2 = view.position + half
 	var max_pos: Vector2 = view.end - half
 	global_position = global_position.clamp(min_pos, max_pos)
-	
-func shoot():
-	var b:Bullet = bullet_scene.instantiate()
-	get_parent().add_child(b)
-	if not weapon_mode == Weapon_Mode.TRIPLE:
-		b.global_position = global_position
-		can_shoot= false
-		fire_cooldown.start()
-	else:
-		pass
 
+func shoot() -> void:
+	if weapon_mode == Weapon_Mode.TRIPLE:
+		for muzzle in triple_muzzles.get_children():
+			_spawn_bullet(muzzle)
+	else:
+		_spawn_bullet(muzzle_normal)
+	can_shoot = false
+	fire_cooldown.start()
+
+func _spawn_bullet(muzzle: Marker2D) -> void:
+	var b: Bullet = bullet_scene.instantiate()
+	get_parent().add_child(b)
+	b.global_position = muzzle.global_position
+	b.rotation = muzzle.global_rotation
+	
 func _on_hurt():
 	start_invincibility()
 
