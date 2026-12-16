@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bwt2hant2rgap"]
+
+[ext_resource type="Script" uid="uid://dhse6xyjkb7ay" path="res://Objets/WaveSpawner/wave_spawner.gd" id="1_jhdrn"]
+[ext_resource type="PackedScene" uid="uid://b2ac2lhmbrd6s" path="res://Objets/Ennemis/BasicEnemy/basic_enemy.tscn" id="2_u1goc"]
+[ext_resource type="PackedScene" uid="uid://2j6pp4p3vunx" path="res://Objets/Ennemis/ZigzagEnemy/zigzag_enemy.tscn" id="3_f2hs0"]
+[ext_resource type="PackedScene" uid="uid://chyljuei0qwl6" path="res://Objets/Ennemis/ShooterEnemy/shooter_enemy.tscn" id="4_owxeh"]
+
+[node name="WaveSpawner" type="Node" unique_id=1000733016]
+script = ExtResource("1_jhdrn")
+spawn_interval = 2.0
+time_between_waves = 3.0
+enemy_scenes = Array[PackedScene]([ExtResource("2_u1goc"), ExtResource("3_f2hs0"), ExtResource("4_owxeh")])
+
+[node name="SpawnTimer" type="Timer" parent="." unique_id=99784014]
+
+[node name="WaveTimer" type="Timer" parent="." unique_id=1720570308]
+
+[connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]
+[connection signal="timeout" from="WaveTimer" to="." method="_on_wave_timer_timeout"]
